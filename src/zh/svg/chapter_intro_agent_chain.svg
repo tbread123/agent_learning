@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
   <title id="title">Agent 链路与工程体系总览</title>
-  <desc id="desc">以更清晰的分层结构展示 Agent 的主链路、上下文工程、ReAct 执行闭环、工具与 Skill 调用、Agentic RL 反馈学习以及评估沉淀工程。</desc>
+  <desc id="desc">记忆、检索结果和技能说明可注入提示词。Action 可直接产生本地结果，或调用工具。Observe 接收结果后更新策略，任务完成时从 Reason 退出。</desc>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -84,16 +84,12 @@
   <text class="tag" x="233" y="639" text-anchor="middle">Skill / Workflow 工程</text>
   <text class="title" x="233" y="666" text-anchor="middle">能力库</text>
 
-  <text class="mini" x="233" y="724" text-anchor="middle">Memory / RAG / Skill 可进入 Prompt</text>
-  <text class="mini" x="233" y="748" text-anchor="middle">Skill 也可在 Action 阶段被直接调用</text>
+  <text class="tag" x="294" y="302" text-anchor="middle">注入上下文</text>
 
-  <path class="blue-line" d="M 378 421 L 457 421 L 457 275" />
-  <path class="blue-line" d="M 378 535 L 487 535 L 487 275" />
-  <path class="blue-line" d="M 378 649 L 517 649 L 517 275" />
-  <text class="label" x="418" y="390">注入上下文</text>
+  <path class="blue-line" d="M 378 421 H 402 V 272" />
+  <path class="blue-line" d="M 378 535 H 425 V 272" />
+  <path class="blue-line" d="M 378 649 H 448 V 272" />
 
-  <path class="blue-line" d="M 378 649 L 930 649 L 930 500 L 967 500" />
-  <text class="label" x="595" y="634">运行时调用高级能力</text>
 
   <rect class="lane" x="456" y="315" width="520" height="380" rx="26" />
   <text class="section-title" x="488" y="350">03 控制层：ReAct 执行闭环</text>
@@ -104,7 +100,7 @@
 
   <rect class="box" x="762" y="385" width="160" height="84" rx="18" fill="#fff4df" stroke="#d59b4a" />
   <text class="title" x="842" y="420" text-anchor="middle">Action</text>
-  <text class="subtitle" x="842" y="447" text-anchor="middle">调用 Tool / Skill</text>
+  <text class="subtitle" x="842" y="447" text-anchor="middle">执行步骤</text>
 
   <rect class="box" x="762" y="548" width="160" height="84" rx="18" fill="#eaf4ff" stroke="#6aa3e8" />
   <text class="title" x="842" y="583" text-anchor="middle">Observe</text>
@@ -115,12 +111,13 @@
   <text class="subtitle" x="588" y="610" text-anchor="middle">修正策略</text>
 
   <path class="green-line" d="M 668 427 L 753 427" />
-  <path class="green-line" d="M 842 469 L 842 539" />
+  <path class="green-line" d="M 842 469 L 842 543" />
   <path class="green-line" d="M 762 590 L 677 590" />
   <path class="green-line" d="M 588 548 L 588 478" />
 
-  <rect x="555" y="486" width="310" height="38" rx="19" fill="#ffffff" stroke="#8dc2ad" stroke-width="1.3" />
-  <text class="label" x="710" y="510" text-anchor="middle">Agentic RL / 反馈学习优化策略</text>
+  <rect x="606" y="486" width="212" height="38" rx="19" fill="#ffffff" stroke="#8dc2ad" stroke-width="1.3" />
+  <text class="label" x="712" y="510" text-anchor="middle">Agentic RL / 反馈学习</text>
+  <text class="label" x="896" y="510" text-anchor="middle">本地结果</text>
   <g fill="#137354" text-anchor="middle" font-size="15" font-weight="700">
     <text x="713" y="417">未完成</text>
     <path class="green-line" d="M 651 385 Q 659 371 690 371 H 755 C 818 371 816 300 910 300 H 1236 Q 1260 300 1260 276 V 255" />
@@ -146,10 +143,13 @@
   <rect x="1072" y="634" width="218" height="38" rx="13" fill="#ffffff" stroke="#e5a08d" />
   <text class="mini" x="1181" y="658" text-anchor="middle">日志、观测、审计</text>
 
-  <path class="line" d="M 922 427 L 1043 427" />
-  <path class="line" d="M 1052 478 L 980 548 L 922 590" />
-  <text class="label" x="965" y="413">调用</text>
-  <text class="label" x="965" y="568">反馈</text>
+  <text class="label" x="650" y="659" text-anchor="middle">执行动作时也可直接调用技能</text>
+  <path class="blue-line" d="M 378 674 H 950 V 455 H 928" />
+  <path d="M 964 590 H 936" stroke="#fff" stroke-width="7" />
+  <path class="line" d="M 922 427 L 1047 427" />
+  <path class="line" d="M 1052 478 H 995 V 590 H 928" />
+  <text class="label" x="984" y="414" text-anchor="middle">调用工具</text>
+  <text class="label" x="1031" y="513" text-anchor="middle">工具返回</text>
 
   <rect class="lane" x="52" y="730" width="1296" height="112" rx="26" />
   <text class="section-title" x="84" y="765">05 评估与沉淀：把一次成功变成稳定能力</text>
